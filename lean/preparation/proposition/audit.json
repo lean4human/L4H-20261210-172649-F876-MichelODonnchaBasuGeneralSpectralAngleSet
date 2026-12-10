@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Singleton vertex sets are in scope, and choosing or omitting the unique diagonal pair gives two legal graphs.",
+      "clause": "graph-domain",
+      "conclusion": "The classification must hold for each directed edge set separately at every permitted vertex count.",
+      "definitions": "Relabeling the vertices from one-based to zero-based identifies the displayed set with Fin n and arcs with ordered pairs.",
+      "dependencies": "Mathlib supplies Fin and Finset. Relabeling preserves arc direction and the corresponding simultaneous row and column indices.",
+      "hypotheses": "Positivity of n is the sole graph-domain premise. All edge sets, including those with diagonal pairs, are admissible.",
+      "nonvacuity": "Every positive n admits an edge set, for example the empty set, so the graph domain is inhabited.",
+      "quantifiers": "The outer binders range over every positive vertex count and every edge set over that vertex type.",
+      "scope_and_credit": "The graph and loop convention is from §2.1 of Michel, O’Donncha and Basu v1. The target uses a finite reindexing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal pairs use the same implication. In particular an absent self-loop forces the corresponding diagonal entry to vanish.",
+      "clause": "compatible-real-matrix",
+      "conclusion": "The predicate selects exactly the compatible matrices used to define the left-side set.",
+      "definitions": "The paper’s A indexed by destination then source becomes A v u for the arc (u,v). Matrix coefficients are real.",
+      "dependencies": "The definition uses ordinary finite real matrices and membership in the explicit directed edge set.",
+      "hypotheses": "An absent pair forces zero, and a present pair may carry any real entry, including zero or either sign.",
+      "nonvacuity": "The zero matrix is compatible with every edge set, and a present arc permits a matrix with a single nonzero entry there.",
+      "quantifiers": "A is existential for each graph and candidate angle, and every pair of vertices is subject to the absence implication.",
+      "scope_and_credit": "Equation §2.1 at S2.Ex5 and the following weight convention define permissive support in v1. The exact-support branch uses a different feasible family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints and the zero eigenvalue are outside this definition. Nonreal eigenvalues of real matrices occur in conjugate pairs.",
+      "clause": "angle-spectrum-and-radius",
+      "conclusion": "Multiplying a radius-r witness by 1/r gives unit radius. Multiplying a unit witness by any positive r gives that prescribed radius.",
+      "definitions": "For a finite matrix the complex spectrum is its eigenvalue set. Entrywise complex embedding preserves the real coefficients of A.",
+      "dependencies": "Mathlib provides complex exponentiation and complex spectrum. Radius normalization uses scalar multiplication of matrix eigenvalues.",
+      "hypotheses": "The angle must lie strictly between zero and pi, and positive scaling preserves the forced zero pattern.",
+      "nonvacuity": "A two-cycle admits the real planar quarter-turn matrix, whose complex spectrum contains i at the admitted angle pi/2.",
+      "quantifiers": "For each individual real angle there may be a different realizing matrix. The radius-existential and chosen-positive-radius variants agree.",
+      "scope_and_credit": "Definition 2.1 and §2.1 scaling in v1 supply this definition. §2.1 and §6 distinguish simultaneous and further constrained spectra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fallback includes angles with true projective period n plus one, larger periods and angles with no positive projective period.",
+      "clause": "rotation-period",
+      "conclusion": "When q is at most n its sine must vanish and all earlier positive sines must be nonzero. At n plus one the earlier tests alone apply.",
+      "definitions": "The criterion tests when rotation by d times theta fixes a real line through the origin, which occurs exactly at sine zero.",
+      "dependencies": "Natural numbers represent the indices, coercion to real occurs before multiplication, and Real.sin implements the zero tests.",
+      "hypotheses": "The surrounding angle condition excludes both endpoints, and the defining predicate restricts q to one through n plus one.",
+      "nonvacuity": "For n at least two and theta equal to pi/2, the least positive period is two. For an irrational multiple of pi the fallback applies.",
+      "quantifiers": "For each graph size and each admitted angle, a finite search of positive d at most n selects a unique q.",
+      "scope_and_credit": "The bounded projective period is part of the submitted finite criterion. The authors supply the angle domain and general classification question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At least one colored vertex rules out an all-zero vector. Uncolored vertices can have zero witness rows under permissive support.",
+      "clause": "coloring-existence",
+      "conclusion": "The finite assignments model the zero and nonzero coordinates of a potential complex eigenvector and the real lines of the nonzero coordinates.",
+      "definitions": "Option supplies the uncolored value and at most one pair per vertex. Fin n relabels the first coordinate, while Fin q retains zero-based phases.",
+      "dependencies": "This clause needs finite functions, optional values and product equality. The admissibility proposition appends the two incoming-arc alternatives.",
+      "hypotheses": "The assignment must color at least one vertex, and the local input condition is required at exactly the colored vertices.",
+      "nonvacuity": "On a bidirected pair with q equal to two, coloring both ends in the same group at opposite phases satisfies the successor rule.",
+      "quantifiers": "There exists one assignment of optional colors for this graph and q. Every colored vertex must satisfy the rule for its own color.",
+      "scope_and_credit": "The color scheme belongs to the submitted formulation of the v1 graph problem. The authors’ original graph and matrix domains are retained.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an actual period at most n the wrap matches line rotation. In the fallback each group omits a phase that can be placed at the cut.",
+      "clause": "successor-incoming-arc",
+      "conclusion": "The orientation encodes that the source line can span the line of e raised to i theta times the coordinate at v in row v.",
+      "definitions": "The source color has the target vertex’s group a and the successor phase of k modulo q, with the comparison on natural values.",
+      "dependencies": "The condition uses direction from the frozen matrix convention and modular arithmetic on the finite phase index.",
+      "hypotheses": "The ordered pair must lie in E and its source must carry exactly the required group and phase.",
+      "nonvacuity": "At theta equal to pi/2 a two-cycle has neighboring lines differing by one phase in each direction modulo two.",
+      "quantifiers": "For each colored v the first alternative chooses an incoming vertex u and the finite phase j of that vertex.",
+      "scope_and_credit": "This successor test is supplied by the submitted formulation. Definition 2.1 supplies the eigenvalue whose rotation determines the sign of the step.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A self-loop may be one of the arcs under the graph convention. Reusing the same source cannot satisfy pair inequality.",
+      "clause": "distinct-incoming-colors",
+      "conclusion": "Distinct real lines of source coordinates span the complex plane over the reals, permitting independent row coefficients to realize the rotated vector.",
+      "definitions": "Inequality compares whole pairs. A single-valued assignment with different pairs forces the two vertices to differ.",
+      "dependencies": "This branch relies on the injective interpretation of used colors as real lines and the permissive real coefficients in each row.",
+      "hypotheses": "Both source arcs are prescribed by E and both sources must be colored. They may have different phases or different groups.",
+      "nonvacuity": "A vertex with an allowed loop and an allowed arc from another colored vertex can satisfy this branch using two distinct colors.",
+      "quantifiers": "The second alternative chooses two incoming sources and their exact color pairs for the given colored destination.",
+      "scope_and_credit": "The two-input branch is part of the submitted criterion. Its real coefficients follow the weight family specified in §2.1 of v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Angles outside the open interval are excluded by both definitions. An edgeless graph admits neither a nonreal spectral witness nor a nonempty valid coloring.",
+      "clause": "exact-set-classification",
+      "conclusion": "Every spectral witness must yield a coloring, and every admissible coloring must yield a spectral witness, including for the fallback angle class.",
+      "definitions": "The two sides are the spectral witness set and the subset of the same open interval obtained by the finite coloring tests.",
+      "dependencies": "All period and coloring tests are finite on the graph. Relating them to spectrum uses the projective lines of eigenvectors and construction of real matrix rows.",
+      "hypotheses": "The shared angle bounds and graph conventions preserve the original scope. The claim permits arbitrary compatible weights and unrestricted remaining spectrum.",
+      "nonvacuity": "A directed two-cycle at pi/2 gives a positive membership instance, while its unrelated interior angles fail the required coloring condition.",
+      "quantifiers": "The equality is universal over the graph and extensional in each real angle. The period witness is unique on the given inputs.",
+      "scope_and_credit": "§1 and §2.1 of v1 pose membership and full classification. This equality records the import’s explicit proposed structural answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e1732d794a5299bff2b953b200be3c17d69d5255d1737bf6f6b6b10bd5c5eb18",
+  "repository": "lean4human/L4H-20261210-172649-F876-MichelODonnchaBasuGeneralSpectralAngleSet",
+  "reviewer_operation": "site-review-DV9pmQDDYWHpKnYiKOVpBkuw-sdBaI8e5Fyp1j_XqvM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v1 HTML, its Definition 2.1, §2.1 support and scaling rules, and §§1, 2.1 and 6 open problem locations were read against the actual bilingual request and frozen files. The clauses cover all graph quantifiers, weight restrictions, spectrum and angle definitions, the full period split, all coloring requirements and the equality in both directions. The author credit attaches to the general question and its partial results. The finite criterion is the formulation proposed for the frozen target. The original problem permits a separate witness per angle and treats joint and constrained variants separately.",
+  "source_digest": "59c8ac39c3e36c2258cb35a05acd3633aa7f1af567dfab5480541fbc67c0d64e",
+  "target_id": "proposition"
+}

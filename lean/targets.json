@@ -24,6 +24,30 @@
           "value": "通过只用有向边的有限着色判定，确定任意有限有向图在上半平面的完整可达谱角集合。"
         }
       },
+      "review": {
+        "boundary_cases": "The open interval excludes real-ray endpoints. The fallback covers all angles with no period at most n, and a loop is handled by the ordinary arc rule.",
+        "correspondence": {
+          "conclusion": "For every graph the set of attainable real angles equals the set of interior angles passing the corresponding finite coloring test, giving both inclusions.",
+          "correspondence": "Reindex vertices by Fin n and keep source-to-destination ordering. Positive scaling reduces the radius. Nonzero eigenvector coordinates define real lines and a row either uses a rotated successor line or spans the plane using two different lines.",
+          "definitions": "Definition 2.1 tests complex spectrum at unit radius. The import encodes the same compatible real matrices and specifies a bounded projective period and a finite incoming-arc coloring criterion.",
+          "hypotheses": "Every positive vertex count and every directed edge set are included. Self-loops are optional and present arcs carry arbitrary real entries, including zero.",
+          "reviewer": "site-review-DV9pmQDDYWHpKnYiKOVpBkuw-sdBaI8e5Fyp1j_XqvM",
+          "scope": "The matrix can depend on each prescribed angle, with no constraint on the remaining spectrum. The authors ask for general classification under permissive support, and the import supplies the particular criterion.",
+          "source_statement": "Section 1 and §2.1 of the fixed v1 ask for membership of a prescribed upper-half-plane angle and for a full structural classification. Section 6 explains the remaining general-topology gap."
+        },
+        "dependencies": "The target imports Mathlib for finite types, real trigonometry, matrices and spectrum. The graph predicate and the bounded period are defined directly in Target.lean.",
+        "domains": "Graphs have n positive vertices, edges are finite ordered pairs and weight matrices are real. The spectrum is taken after complex embedding, and the candidate angles are real.",
+        "evidence": {
+          "audit_sha256": "a30176e13e677744501726025ea202f97c4869e97f9671ec5d2249bb7ba32d67",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e1732d794a5299bff2b953b200be3c17d69d5255d1737bf6f6b6b10bd5c5eb18"
+        },
+        "nonvacuity": "The graph universe includes edgeless graphs and directed two-cycles. The latter realize pi/2 while the former have empty attainable angle sets.",
+        "preparer": "site-publication-b4cdd5844466e30c51309d541cc2666e7e8b079c",
+        "reviewer": "site-review-DV9pmQDDYWHpKnYiKOVpBkuw-sdBaI8e5Fyp1j_XqvM",
+        "source_sha256": "59c8ac39c3e36c2258cb35a05acd3633aa7f1af567dfab5480541fbc67c0d64e",
+        "target_digest": "c49ac5ae178d701e5da7d36a5ff2d5f73a7c975d8f660fa185b23b10f1ebafb9"
+      },
       "source": {
         "authors": [
           "Jonas Michel",
@@ -36,7 +60,7 @@
         "revision": "b4cdd5844466e30c51309d541cc2666e7e8b079c",
         "sha256": "59c8ac39c3e36c2258cb35a05acd3633aa7f1af567dfab5480541fbc67c0d64e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c49ac5ae178d701e5da7d36a5ff2d5f73a7c975d8f660fa185b23b10f1ebafb9"
     }
   }
