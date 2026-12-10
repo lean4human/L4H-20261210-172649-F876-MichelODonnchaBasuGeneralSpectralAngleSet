@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge1$ and let $G=(V,E)$ be any directed graph on $V=\\{1,\\ldots,N\\}$, with self-loops allowed.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n → ∀ E : Finset (Fin n × Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A real matrix $A$ is compatible with $G$ if $A_{vu}=0$ whenever $u\\to v$ is absent. On each permitted arc the weight can be any real number, including zero. The same rule applies on the diagonal.",
+      "id": "compatible-real-matrix",
+      "lean_fragment": "∃ A : Matrix (Fin n) (Fin n) ℝ,\n      (∀ u v, (u, v) ∉ E → A v u = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An angle $0<\\theta<\\pi$ belongs to $\\Theta(G)$ if some compatible $A$ has an eigenvalue $r e^{\\mathrm{i}\\theta}$ for some $r>0$. Positive rescaling allows the equivalent choice $r=1$, or any prescribed $r>0$. The realizing matrix may depend on the graph, the angle and the chosen radius. The rest of the spectrum is unrestricted.",
+      "id": "angle-spectrum-and-radius",
+      "lean_fragment": "{θ | 0 < θ ∧ θ < Real.pi ∧\n    ∃ A : Matrix (Fin n) (Fin n) ℝ,\n      (∀ u v, (u, v) ∉ E → A v u = 0) ∧\n        Complex.exp ((θ : ℂ) * Complex.I) ∈\n          spectrum ℂ (A.map (fun x => (x : ℂ)))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0<\\theta<\\pi$, let $q=q_N(\\theta)$ be the least positive integer $d\\le N$ for which $\\sin(d\\theta)=0$, with $q=N+1$ if no such integer exists.",
+      "id": "rotation-period",
+      "lean_fragment": "0 < q ∧ q ≤ n + 1 ∧\n    (q = n + 1 ∨ Real.sin ((q : ℝ) * θ) = 0) ∧\n    ∀ d : ℕ, 0 < d → d < q → Real.sin ((d : ℝ) * θ) ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $q\\in\\{1,\\ldots,N+1\\}$, define $C_q(G)$ by the following coloring rule. Give each vertex either no color or one color $(a,k)$, where $a\\in\\{1,\\ldots,N\\}$ and $k\\in\\{0,\\ldots,q-1\\}$. At least one vertex must be colored. For every vertex $v$ colored $(a,k)$, at least one of these conditions must hold.",
+      "id": "coloring-existence",
+      "lean_fragment": "∃ color : Fin n → Option (Fin n × Fin q),\n    (∃ v c, color v = some c) ∧\n      ∀ (v a : Fin n) (k : Fin q), color v = some (a, k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Some arc $u\\to v$ comes from a vertex colored $(a,(k+1)\\bmod q)$.",
+      "id": "successor-incoming-arc",
+      "lean_fragment": "(∃ (u : Fin n) (j : Fin q),\n          (u, v) ∈ E ∧ color u = some (a, j) ∧ j.val = (k.val + 1) % q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two arcs $u\\to v$ and $w\\to v$ come from colored vertices whose colors differ.",
+      "id": "distinct-incoming-colors",
+      "lean_fragment": "(∃ (u w : Fin n) (c₁ c₂ : Fin n × Fin q),\n          (u, v) ∈ E ∧ (w, v) ∈ E ∧\n            color u = some c₁ ∧ color w = some c₂ ∧ c₁ ≠ c₂)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The test $C_q(G)$ holds when such a coloring exists. Prove the exact classification\n$$\\Theta(G)=\\{\\theta\\in(0,\\pi): C_{q_N(\\theta)}(G)\\}.$$\nThus, for a fixed graph, the $N+1$ finite coloring tests specify the entire set and decide membership for every prescribed angle.",
+      "id": "exact-set-classification",
+      "lean_fragment": "michelAttainableSpectralAngles E =\n      {θ : ℝ | 0 < θ ∧ θ < Real.pi ∧\n        ∃ q : ℕ, michelTruncatedRotationPeriod n θ q ∧ michelAdmitsSpectralColoring E q}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b4cdd5844466e30c51309d541cc2666e7e8b079c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formulates a concrete finite classification by the least projective rotation period truncated at the number of vertices and by local incoming-arc color tests. Its set equality requires both directions.",
+      "credit": "Jonas Michel, Fearghal O’Donncha and Biswajit Basu pose the general problem in arXiv:2612.12926v1, §1 and §2.1, and establish special-family classifications and sufficient conditions. The coloring criterion is supplied in this import.",
+      "motivation": "A directed graph restricts which entries in a real matrix can be nonzero. The question asks how those restrictions determine all nonreal spectral directions attainable one at a time.",
+      "statement": "For every graph $G$ under the assumptions below, characterize the whole set $\\Theta(G)$ by a finite test on its directed edges. For $0<\\theta<\\pi$, let $q=q_N(\\theta)$ be the least positive integer $d\\le N$ for which $\\sin(d\\theta)=0$, with $q=N+1$ if no such integer exists.\n\nFor each $q\\in\\{1,\\ldots,N+1\\}$, define $C_q(G)$ by the following coloring rule. Give each vertex either no color or one color $(a,k)$, where $a\\in\\{1,\\ldots,N\\}$ and $k\\in\\{0,\\ldots,q-1\\}$. At least one vertex must be colored. For every vertex $v$ colored $(a,k)$, at least one of these conditions must hold.\n\n- Some arc $u\\to v$ comes from a vertex colored $(a,(k+1)\\bmod q)$.\n- Two arcs $u\\to v$ and $w\\to v$ come from colored vertices whose colors differ.\n\nThe test $C_q(G)$ holds when such a coloring exists. Prove the exact classification\n$$\\Theta(G)=\\{\\theta\\in(0,\\pi): C_{q_N(\\theta)}(G)\\}.$$\nThus, for a fixed graph, the $N+1$ finite coloring tests specify the entire set and decide membership for every prescribed angle.",
+      "title": "Classification of attainable spectral angles for finite directed graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标用不超过顶点数的最小无向直线旋转周期及其备用值选择有限着色判定。集合等式要求谱见证与入边着色条件双向对应。",
+      "credit": "Jonas Michel、Fearghal O’Donncha 和 Biswajit Basu 在 arXiv:2612.12926v1 第 1 节和第 2.1 节提出一般问题，并证明若干特例及充分条件。有限着色判据由本次录入稿提出。",
+      "motivation": "有向图限定实矩阵可以取非零值的位置。原题要求从这些位置逐角判定非实谱方向是否可达，并刻画每张图的整个可达角集。",
+      "statement": "对满足下列假设的每个图 $G$，给出仅用有向边进行的有限判定，刻画整个角集 $\\Theta(G)$。给定 $0<\\theta<\\pi$，令 $q=q_N(\\theta)$ 为使 $\\sin(d\\theta)=0$ 的最小正整数 $d\\le N$。若不存在这样的整数，则取 $q=N+1$。\n\n对每个 $q\\in\\{1,\\ldots,N+1\\}$，用下列着色规则定义 $C_q(G)$。每个顶点可以不着色，也可以取一个颜色 $(a,k)$，其中 $a\\in\\{1,\\ldots,N\\}$，$k\\in\\{0,\\ldots,q-1\\}$。至少一个顶点须着色。对于每个颜色为 $(a,k)$ 的顶点 $v$，至少满足下列一项。\n\n- 存在弧 $u\\to v$，且 $u$ 的颜色为 $(a,(k+1)\\bmod q)$。\n- 存在两条弧 $u\\to v$ 和 $w\\to v$，且 $u,w$ 都已着色、颜色不同。\n\n若存在这种着色，则称 $C_q(G)$ 成立。证明如下完整分类\n$$\\Theta(G)=\\{\\theta\\in(0,\\pi): C_{q_N(\\theta)}(G)\\}.$$\n因此，对固定的图，这 $N+1$ 个有限着色判定确定整个角集，并判定每个给定角是否可达。",
+      "title": "有限有向图的可达谱角分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-172649-F876-MichelODonnchaBasuGeneralSpectralAngleSet",
+  "review_scope": {
+    "boundary_cases": "The open interval excludes real-ray endpoints. The fallback covers all angles with no period at most n, and a loop is handled by the ordinary arc rule.",
+    "correspondence": {
+      "conclusion": "For every graph the set of attainable real angles equals the set of interior angles passing the corresponding finite coloring test, giving both inclusions.",
+      "correspondence": "Reindex vertices by Fin n and keep source-to-destination ordering. Positive scaling reduces the radius. Nonzero eigenvector coordinates define real lines and a row either uses a rotated successor line or spans the plane using two different lines.",
+      "definitions": "Definition 2.1 tests complex spectrum at unit radius. The import encodes the same compatible real matrices and specifies a bounded projective period and a finite incoming-arc coloring criterion.",
+      "hypotheses": "Every positive vertex count and every directed edge set are included. Self-loops are optional and present arcs carry arbitrary real entries, including zero.",
+      "reviewer": "site-review-DV9pmQDDYWHpKnYiKOVpBkuw-sdBaI8e5Fyp1j_XqvM",
+      "scope": "The matrix can depend on each prescribed angle, with no constraint on the remaining spectrum. The authors ask for general classification under permissive support, and the import supplies the particular criterion.",
+      "source_statement": "Section 1 and §2.1 of the fixed v1 ask for membership of a prescribed upper-half-plane angle and for a full structural classification. Section 6 explains the remaining general-topology gap."
+    },
+    "dependencies": "The target imports Mathlib for finite types, real trigonometry, matrices and spectrum. The graph predicate and the bounded period are defined directly in Target.lean.",
+    "domains": "Graphs have n positive vertices, edges are finite ordered pairs and weight matrices are real. The spectrum is taken after complex embedding, and the candidate angles are real.",
+    "nonvacuity": "The graph universe includes edgeless graphs and directed two-cycles. The latter realize pi/2 while the former have empty attainable angle sets.",
+    "preparer": "site-publication-b4cdd5844466e30c51309d541cc2666e7e8b079c",
+    "reviewer": "site-review-DV9pmQDDYWHpKnYiKOVpBkuw-sdBaI8e5Fyp1j_XqvM",
+    "source_sha256": "59c8ac39c3e36c2258cb35a05acd3633aa7f1af567dfab5480541fbc67c0d64e",
+    "target_digest": "c49ac5ae178d701e5da7d36a5ff2d5f73a7c975d8f660fa185b23b10f1ebafb9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonas Michel",
+      "Fearghal O’Donncha",
+      "Biswajit Basu"
+    ],
+    "locator": "arXiv:2612.12926v1, §1 paragraph 3 and §2.1 immediately after Definition 2.1. The general-topology gap is discussed in §6 paragraphs 4 and 7.",
+    "path": "README.md",
+    "prior_credit": "Michel, O’Donncha and Basu pose the general classification in §1 and §2.1. Proposition 2.4 gives the strongly connected component reduction. Theorems 3.2 and 3.6 give an algebraic classification and its conditional graph transfer. Proposition 4.1 and Theorems 4.2 and 4.5 classify three graph families. The finite coloring criterion is the formulation supplied for this target.",
+    "revision": "b4cdd5844466e30c51309d541cc2666e7e8b079c",
+    "sha256": "59c8ac39c3e36c2258cb35a05acd3633aa7f1af567dfab5480541fbc67c0d64e"
+  },
+  "source_digest": "59c8ac39c3e36c2258cb35a05acd3633aa7f1af567dfab5480541fbc67c0d64e",
+  "sources": {
+    "README.md": {
+      "sha256": "59c8ac39c3e36c2258cb35a05acd3633aa7f1af567dfab5480541fbc67c0d64e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The arcs are ordered source first and destination second. -/\ndef michelAttainableSpectralAngles {n : ℕ} (E : Finset (Fin n × Fin n)) : Set ℝ :=\n  {θ | 0 < θ ∧ θ < Real.pi ∧\n    ∃ A : Matrix (Fin n) (Fin n) ℝ,\n      (∀ u v, (u, v) ∉ E → A v u = 0) ∧\n        Complex.exp ((θ : ℂ) * Complex.I) ∈\n          spectrum ℂ (A.map (fun x => (x : ℂ)))}\n\n/-- Each colored vertex receives a successor color or two distinct colors along incoming arcs. -/\ndef michelAdmitsSpectralColoring {n : ℕ} (E : Finset (Fin n × Fin n)) (q : ℕ) : Prop :=\n  ∃ color : Fin n → Option (Fin n × Fin q),\n    (∃ v c, color v = some c) ∧\n      ∀ (v a : Fin n) (k : Fin q), color v = some (a, k) →\n        (∃ (u : Fin n) (j : Fin q),\n          (u, v) ∈ E ∧ color u = some (a, j) ∧ j.val = (k.val + 1) % q) ∨\n        (∃ (u w : Fin n) (c₁ c₂ : Fin n × Fin q),\n          (u, v) ∈ E ∧ (w, v) ∈ E ∧\n            color u = some c₁ ∧ color w = some c₂ ∧ c₁ ≠ c₂)\n\n/-- The least positive rotation period up to n, with n + 1 for all other angles. -/\ndef michelTruncatedRotationPeriod (n : ℕ) (θ : ℝ) (q : ℕ) : Prop :=\n  0 < q ∧ q ≤ n + 1 ∧\n    (q = n + 1 ∨ Real.sin ((q : ℝ) * θ) = 0) ∧\n    ∀ d : ℕ, 0 < d → d < q → Real.sin ((d : ℝ) * θ) ≠ 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ E : Finset (Fin n × Fin n),\n    michelAttainableSpectralAngles E =\n      {θ : ℝ | 0 < θ ∧ θ < Real.pi ∧\n        ∃ q : ℕ, michelTruncatedRotationPeriod n θ q ∧ michelAdmitsSpectralColoring E q}\n",
+    "state": "preparing",
+    "target_digest": "c49ac5ae178d701e5da7d36a5ff2d5f73a7c975d8f660fa185b23b10f1ebafb9"
+  },
+  "target_id": "proposition"
+}
