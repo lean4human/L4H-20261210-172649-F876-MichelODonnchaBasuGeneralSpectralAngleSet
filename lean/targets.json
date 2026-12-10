@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-172649-F876-MichelODonnchaBasuGeneralSpectralAngleSet",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every graph $G$ under the assumptions below, characterize the whole set $\\Theta(G)$ by a finite test on its directed edges. For $0<\\theta<\\pi$, let $q=q_N(\\theta)$ be the least positive integer $d\\le N$ for which $\\sin(d\\theta)=0$, with $q=N+1$ if no such integer exists.\n\nFor each $q\\in\\{1,\\ldots,N+1\\}$, define $C_q(G)$ by the following coloring rule. Give each vertex either no color or one color $(a,k)$, where $a\\in\\{1,\\ldots,N\\}$ and $k\\in\\{0,\\ldots,q-1\\}$. At least one vertex must be colored. For every vertex $v$ colored $(a,k)$, at least one of these conditions must hold.\n\n- Some arc $u\\to v$ comes from a vertex colored $(a,(k+1)\\bmod q)$.\n- Two arcs $u\\to v$ and $w\\to v$ come from colored vertices whose colors differ.\n\nThe test $C_q(G)$ holds when such a coloring exists. Prove the exact classification\n$$\\Theta(G)=\\{\\theta\\in(0,\\pi): C_{q_N(\\theta)}(G)\\}.$$\nThus, for a fixed graph, the $N+1$ finite coloring tests specify the entire set and decide membership for every prescribed angle.",
+          "title": "Classification of attainable spectral angles for finite directed graphs",
+          "value": "Computes the entire set of upper-half-plane spectral directions of any finite directed graph from finitely many coloring tests on its arcs."
+        },
+        "zh": {
+          "statement": "对满足下列假设的每个图 $G$，给出仅用有向边进行的有限判定，刻画整个角集 $\\Theta(G)$。给定 $0<\\theta<\\pi$，令 $q=q_N(\\theta)$ 为使 $\\sin(d\\theta)=0$ 的最小正整数 $d\\le N$。若不存在这样的整数，则取 $q=N+1$。\n\n对每个 $q\\in\\{1,\\ldots,N+1\\}$，用下列着色规则定义 $C_q(G)$。每个顶点可以不着色，也可以取一个颜色 $(a,k)$，其中 $a\\in\\{1,\\ldots,N\\}$，$k\\in\\{0,\\ldots,q-1\\}$。至少一个顶点须着色。对于每个颜色为 $(a,k)$ 的顶点 $v$，至少满足下列一项。\n\n- 存在弧 $u\\to v$，且 $u$ 的颜色为 $(a,(k+1)\\bmod q)$。\n- 存在两条弧 $u\\to v$ 和 $w\\to v$，且 $u,w$ 都已着色、颜色不同。\n\n若存在这种着色，则称 $C_q(G)$ 成立。证明如下完整分类\n$$\\Theta(G)=\\{\\theta\\in(0,\\pi): C_{q_N(\\theta)}(G)\\}.$$\n因此，对固定的图，这 $N+1$ 个有限着色判定确定整个角集，并判定每个给定角是否可达。",
+          "title": "有限有向图的可达谱角分类",
+          "value": "通过只用有向边的有限着色判定，确定任意有限有向图在上半平面的完整可达谱角集合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonas Michel",
+          "Fearghal O’Donncha",
+          "Biswajit Basu"
+        ],
+        "locator": "arXiv:2612.12926v1, §1 paragraph 3 and §2.1 immediately after Definition 2.1. The general-topology gap is discussed in §6 paragraphs 4 and 7.",
+        "path": "README.md",
+        "prior_credit": "Michel, O’Donncha and Basu pose the general classification in §1 and §2.1. Proposition 2.4 gives the strongly connected component reduction. Theorems 3.2 and 3.6 give an algebraic classification and its conditional graph transfer. Proposition 4.1 and Theorems 4.2 and 4.5 classify three graph families. The finite coloring criterion is the formulation supplied for this target.",
+        "revision": "b4cdd5844466e30c51309d541cc2666e7e8b079c",
+        "sha256": "59c8ac39c3e36c2258cb35a05acd3633aa7f1af567dfab5480541fbc67c0d64e"
+      },
+      "state": "preparing",
+      "target_digest": "c49ac5ae178d701e5da7d36a5ff2d5f73a7c975d8f660fa185b23b10f1ebafb9"
+    }
+  }
 }
